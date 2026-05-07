@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>beyond economy Ambassador — Fact Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --violet-dark: #321464;
+    --violet-light: #aa78f0;
+    --green: #82ff00;
+    --bg: #ffffff;
+    --text: #1a0a3a;
+    --soft: #f5f1fb;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'TWK Everett', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 4rem 3.5rem 3.5rem;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--violet-dark);
+    color: #ffffff;
+    padding: 3rem 3rem 2.75rem;
+    margin: 0 -3.5rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 360px;
+    height: 360px;
+    background: var(--violet-light);
+    opacity: 0.18;
+    border-radius: 50%;
+    filter: blur(20px);
+  }
+
+  .kicker {
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 900;
+    margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 {
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero .lede {
+    font-size: 1rem;
+    color: #ffffff;
+    margin-top: 1.5rem;
+    max-width: 640px;
+    position: relative;
+    z-index: 1;
+    line-height: 1.6;
+  }
+
+  /* Sections */
+  section { margin-bottom: 2.5rem; }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--violet-dark);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    padding-left: 1rem;
+    border-left: 4px solid var(--green);
+  }
+
+  p { margin-bottom: 0.85rem; }
+
+  p:last-child { margin-bottom: 0; }
+
+  strong { font-weight: 900; color: var(--violet-dark); }
+
+  ul {
+    list-style: none;
+    margin: 0.5rem 0;
+  }
+
+  ul li {
+    padding-left: 1.4rem;
+    position: relative;
+    margin-bottom: 0.5rem;
+  }
+
+  ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+  }
+
+  /* Sub-blocks within "Was du einbringst" */
+  .blocks {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .block {
+    background: var(--soft);
+    padding: 1.5rem 1.75rem;
+    border-radius: 4px;
+  }
+
+  .block h3 {
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--violet-dark);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Themen-Grid */
+  .themen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+  }
+
+  .thema {
+    background: var(--violet-dark);
+    color: #ffffff;
+    padding: 0.85rem 1.1rem;
+    font-weight: 900;
+    font-size: 0.95rem;
+    border-radius: 2px;
+  }
+
+  .thema .amp {
+    color: var(--green);
+    font-weight: 400;
+  }
+
+  /* Footer card */
+  .footer-card {
+    background: var(--violet-dark);
+    color: #ffffff;
+    padding: 2rem 2.25rem;
+    margin: 0 -3.5rem -3.5rem;
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .footer-card h3 {
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 900;
+    margin-bottom: 0.6rem;
+  }
+
+  .footer-card p {
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .footer-card a {
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 900;
+  }
+
+  .claim {
+    color: var(--green);
+    font-weight: 900;
+    font-size: 1.05rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    grid-column: 1 / -1;
+  }
+
+  /* Inline link in body text */
+  .inline-link {
+    color: var(--violet-dark);
+    font-weight: 900;
+    text-decoration: underline;
+    text-decoration-color: var(--green);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  /* CTA button */
+  .cta {
+    display: inline-block;
+    background: var(--green);
+    color: var(--violet-dark);
+    padding: 0.85rem 1.4rem;
+    font-weight: 900;
+    text-decoration: none;
+    margin-top: 0.6rem;
+    border-radius: 2px;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .cta:hover {
+    background: var(--violet-dark);
+    color: var(--green);
+  }
+
+  @media print {
+    @page { size: A4; margin: 0; }
+    .page { padding: 1.4rem 2.25rem; max-width: none; }
+    .hero { margin: 0 -2.25rem 1.1rem; padding: 1.4rem 2.25rem 1.3rem; }
+    .hero h1 { font-size: 2.85rem; }
+    .hero .lede { margin-top: 0.75rem; font-size: 0.92rem; }
+    .kicker { margin-bottom: 0.85rem; }
+    .footer-card { margin: 1.1rem -2.25rem -1.4rem; padding: 1.1rem 2.25rem; }
+    section { page-break-inside: auto; margin-bottom: 0.95rem; }
+    h2 { page-break-after: avoid; margin-bottom: 0.6rem; font-size: 1.3rem; }
+    .blocks { gap: 0.6rem; }
+    .block { page-break-inside: avoid; padding: 0.85rem 1.1rem; }
+    .block h3 { margin-bottom: 0.35rem; font-size: 0.9rem; }
+    .thema { page-break-inside: avoid; padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+    .themen { gap: 0.4rem; }
+    ul li { margin-bottom: 0.3rem; }
+    p { margin-bottom: 0.5rem; line-height: 1.5; }
+    .footer-card { page-break-inside: avoid; }
+    .footer-card p { font-size: 0.9rem; }
+    .claim { margin-top: 0.85rem; padding-top: 0.85rem; font-size: 1rem; }
+  }
+
+  @media (max-width: 640px) {
+    .page { padding: 2rem 1.5rem; }
+    .hero { margin: 0 -1.5rem 2rem; padding: 2rem 1.5rem; }
+    .hero h1 { font-size: 3rem; }
+    .footer-card { margin: 0 -1.5rem -2rem; grid-template-columns: 1fr; padding: 1.5rem; }
+    .themen { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="kicker">Fact Sheet · beyond economy Movement</div>
+    <h1>Ambassador.</h1>
+    <p class="lede">Vordenker:innen und Persönlichkeiten mit hoher Glaubwürdigkeit, die ein zentrales Fokusthema von beyond economy oder das Movement insgesamt repräsentieren.</p>
+  </div>
+
+  <section>
+    <h2>Was ist ein Ambassador?</h2>
+    <p>Ambassadors stärken die inhaltliche Qualität von beyond economy. Sie erhöhen Sichtbarkeit und Reichweite, indem sie ihre Perspektive und ihr Netzwerk aktiv in das Movement einbringen.</p>
+    <p>Die Rolle basiert auf fachlicher Exzellenz, Integrität und langfristiger inhaltlicher Nähe zu beyond economy. Sie lässt sich nicht kaufen.</p>
+  </section>
+
+  <section>
+    <h2>Worum es konkret geht</h2>
+    <p>Du stehst vor und während des Festivals sichtbar für ein Fokusthema. Du vertrittst dazu eine klare Position nach außen, zum Beispiel über LinkedIn, in Talks oder in der Community. Beim Festival bist du als ansprechbare Stimme für dein Thema präsent.</p>
+    <p>Vorab wirkst du an der <strong>beyond economy Agenda 2040</strong> mit, einem gemeinsamen, community-basierten Zukunfts- und Visionsprojekt mit dem Ziel, eine greifbare Agenda für die Wirtschaft von morgen zu entwickeln.</p>
+  </section>
+
+  <section>
+    <h2>Was du einbringst</h2>
+
+    <div class="blocks">
+
+      <div class="block">
+        <h3>Eine klare Position</h3>
+        <p>1 bis 2 Thesen zu deinem Fokusthema im Sinne von beyond economy. Was möchtest du am „business as usual" bewusst zurücklassen? Was sollen Entscheider:innen nach deiner Position anders sehen oder anders tun?</p>
+      </div>
+
+      <div class="block">
+        <h3>Sichtbarkeit nach außen</h3>
+        <p>Du bringst deine Position über die für dich passenden Kanäle ein. Mögliche Wege: LinkedIn-Posts und Artikel, Newsletter, Podcast oder Video, Bühne, Panel und Moderation, Community-Events offline, eigene Formate.</p>
+      </div>
+
+      <div class="block">
+        <h3>Festival-Standing</h3>
+        <p>Beim Festival übernimmst du eine konkrete Rolle:</p>
+        <ul>
+          <li>Ansprechbare Themen-Stimme vor Ort für Gespräche und Orientierung</li>
+          <li>Moderation oder Host für eine Session oder ein Format</li>
+          <li>Kuratieren und Einbringen von Impulsen und Speaker:innen</li>
+          <li>Content live: Recaps, Interviews, Posts</li>
+          <li>Community-Brücke und Matchmaking zwischen Akteur:innen</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>Eine eigene Idee bis zum Festival</h3>
+        <p>Du bringst eine konkrete Idee mit, die wir gemeinsam bis zum 28. Oktober 2026 entwickeln. Titel und zwei Sätze reichen für den Auftakt.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Fokusthemen 2026</h2>
+    <p>Ambassadors stehen für eines dieser acht Themen oder für das Movement insgesamt. Auch ein eigenes Thema ist möglich, wenn es das Movement inhaltlich erweitert.</p>
+    <div class="themen">
+      <div class="thema">beyond AI <span class="amp">&amp; trust</span></div>
+      <div class="thema">beyond ecosystems <span class="amp">&amp; co-opetition</span></div>
+      <div class="thema">beyond resources <span class="amp">&amp; energy</span></div>
+      <div class="thema">beyond capital <span class="amp">&amp; markets</span></div>
+      <div class="thema">beyond next gen <span class="amp">&amp; entrepreneurship</span></div>
+      <div class="thema">beyond future skills <span class="amp">&amp; learning</span></div>
+      <div class="thema">beyond value creation <span class="amp">&amp; growth</span></div>
+      <div class="thema">beyond resilience <span class="amp">&amp; democracy</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Was Ambassadors auszeichnet</h2>
+    <ul>
+      <li>Fachliche Exzellenz im gewählten Fokusthema, belegt durch Praxis, Forschung oder Wirkung</li>
+      <li>Eine erkennbare öffentliche Stimme mit Belegen wie Posts, Talks oder Publikationen</li>
+      <li>Eine eigenständige Position, die über die übliche Debatte hinausgeht</li>
+      <li>Bereitschaft, Zeit, Reichweite und Netzwerk in das Movement einzubringen</li>
+      <li>Inhaltliche Nähe zum Leitprinzip People, Profit, Planet und zu enkelfähigem Wirtschaften</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Bewerbung und Auswahl</h2>
+    <p>Die Bewerbung läuft über ein kurzes <a class="inline-link" href="https://share-eu1.hsforms.com/1-nKJSZ7GSmqXomZODHCogQ2b31i4">Online-Formular</a> mit Angaben zu Kontakt, Fokusthema, Position, Sichtbarkeit und gewünschter Festival-Rolle.</p>
+    <p>Nach Sichtung folgt ein persönliches Gespräch. Im gemeinsamen Onboarding klären wir Roadmap, Beiträge zur Agenda 2040 und Auftritt beim Festival.</p>
+    <a class="cta" href="https://share-eu1.hsforms.com/1-nKJSZ7GSmqXomZODHCogQ2b31i4">Jetzt als Ambassador bewerben &rarr;</a>
+  </section>
+
+  <div class="footer-card">
+    <div>
+      <h3>Festival</h3>
+      <p>beyond economy Festival 2026<br>
+      28. Oktober 2026<br>
+      House of Communication<br>
+      Werksviertel München</p>
+    </div>
+    <div>
+      <h3>Kontakt</h3>
+      <p>Nina Weiss<br>
+      <a href="mailto:nina.weiss@sym.eco">nina.weiss@sym.eco</a><br>
+      <a href="https://www.beyond-economy.eco">www.beyond-economy.eco</a></p>
+    </div>
+    <div class="claim">be better. be part of the movement.</div>
+  </div>
+
+</div>
+
+</body>
+</html>
